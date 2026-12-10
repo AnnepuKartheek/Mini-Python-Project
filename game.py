@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+from typing import Optional
 
 
 def classify_guess(guess: int, target: int) -> str:
@@ -17,7 +18,7 @@ def classify_guess(guess: int, target: int) -> str:
     return "correct"
 
 
-def parse_guess(value: str) -> int | None:
+def parse_guess(value: str) -> Optional[int]:
     """Parse a whole-number guess; return None for invalid/out-of-range input."""
     try:
         guess = int(value.strip())
@@ -30,7 +31,7 @@ def play_game(input_fn=input, output_fn=print) -> None:
     """Run one round. Input/output functions are injectable for testing."""
     target = random.randint(1, 100)
     attempts = 0
-    output_fn("\\nI have selected a number between 1 and 100.")
+    output_fn("\nI have selected a number between 1 and 100.")
 
     while True:
         choice = input_fn("Enter your guess (or 'q' to quit): ").strip()
@@ -55,13 +56,12 @@ def play_game(input_fn=input, output_fn=print) -> None:
 
 
 def main() -> None:
-    output = print
-    output("=== Number Guessing Game ===")
+    print("=== Number Guessing Game ===")
     while True:
         play_game()
-        again = input("\\nWould you like to play again? (y/n): ").strip().lower()
+        again = input("\nWould you like to play again? (y/n): ").strip().lower()
         if again not in {"y", "yes"}:
-            output("Thanks for playing!")
+            print("Thanks for playing!")
             break
 
 
