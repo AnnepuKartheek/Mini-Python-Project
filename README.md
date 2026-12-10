@@ -1,56 +1,62 @@
 # Number Guessing Game | Python
 
-A small command-line project demonstrating core Python programming concepts through an interactive number guessing game.
+A small command-line project demonstrating core Python programming, input validation and automated testing through an interactive guessing game.
 
-## How It Works
+## Project Overview
 
-The program selects a random whole number from 1 to 100. The player enters guesses and receives a hint indicating whether the target is higher or lower. The game counts valid attempts and allows the player to start another round.
+The program selects a random whole number from 1 to 100. The player enters guesses and receives a higher/lower hint until the correct number is found or the player quits. Valid attempts are counted, and the player can start another round.
 
 ## Features
 
 - Random target number for each round.
-- Higher/lower hints after each valid guess.
-- Input validation for non-numeric entries.
-- Range validation for guesses from 1 to 100.
+- Higher/lower hints and an attempt counter.
+- Input validation for non-numeric and out-of-range entries.
 - Quit command using `q` or `quit`.
-- Attempt counter.
-- Option to play another round.
+- Replay option.
+- Separate, testable game logic.
+- Automated unit tests using Python's built-in `unittest` framework.
+
+## Project Structure
+
+| File | Purpose |
+|---|---|
+| `game.py` | Game logic, input parsing and command-line flow |
+| `mini python.py` | Backward-compatible entry point |
+| `tests/test_game.py` | Unit tests for guess classification and input validation |
 
 ## Requirements
 
 - Python 3.8 or later.
 - No third-party packages required.
 
-## Run the Project
+## Run the Game
 
-From the repository directory, run:
+From the repository directory:
+
+```bash
+python game.py
+```
+
+The original command remains supported:
 
 ```bash
 python "mini python.py"
 ```
 
-## How to Play
+## Run Tests
 
-1. Start the program.
-2. Enter a whole number between 1 and 100.
-3. Follow the higher/lower hints.
-4. Enter `q` to quit the current round.
-5. Choose whether to start another round.
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Python Concepts Demonstrated
 
-- Functions and modular code.
-- `while` loops and conditional statements.
-- User input and input validation.
-- Exception handling with `try` and `except`.
+- Functions and modular programming.
+- Loops and conditional logic.
+- User input parsing and validation.
+- Exception handling.
 - Random number generation.
-
-## Possible Extensions
-
-- Add selectable difficulty levels.
-- Track the best score across rounds.
-- Add automated tests.
-- Create a graphical interface.
+- Unit testing and separation of logic from the command-line interface.
 
 ---
-*This is a beginner programming exercise and is presented as such; it is separate from the data analytics and machine learning portfolio projects.*
+*Portfolio focus: Python fundamentals, reliable input handling, modular code and testing.*
