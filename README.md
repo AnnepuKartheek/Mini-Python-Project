@@ -14,7 +14,7 @@ The program selects a random whole number from 1 to 100. The player enters guess
 - Quit command using `q` or `quit`.
 - Replay option.
 - Separate, testable game logic.
-- Automated unit tests using Python's built-in `unittest` framework.
+- Automated unit and game-flow tests using Python's built-in `unittest` framework.
 
 ## Project Structure
 
@@ -22,7 +22,7 @@ The program selects a random whole number from 1 to 100. The player enters guess
 |---|---|
 | `game.py` | Game logic, input parsing and command-line flow |
 | `mini python.py` | Backward-compatible entry point |
-| `tests/test_game.py` | Unit tests for guess classification and input validation |
+| `tests/test_game.py` | Unit and game-flow tests for guess classification, input validation, hints, attempt counting and quitting |
 
 ## Requirements
 
