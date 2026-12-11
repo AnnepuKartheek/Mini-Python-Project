@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from game import classify_guess, parse_guess
+from game import classify_guess, parse_guess, play_game
 
 
 class GuessLogicTests(unittest.TestCase):
@@ -28,6 +29,37 @@ class GuessLogicTests(unittest.TestCase):
         for value in ("abc", "", "0", "101", "3.5"):
             with self.subTest(value=value):
                 self.assertIsNone(parse_guess(value))
+
+
+class GameFlowTests(unittest.TestCase):
+    @patch("game.random.randint", return_value=42)
+    def test_invalid_input_does_not_count_as_attempt(self, _mock_randint):
+        inputs = iter(["abc", "101", "42"])
+        messages = []
+
+        play_game(input_fn=lambda _prompt: next(inputs), output_fn=messages.append)
+
+        self.assertTrue(any("whole number" in message for message in messages))
+        self.assertIn("Correct! You guessed the number in 1 attempts.", messages)
+
+    @patch("game.random.randint", return_value=25)
+    def test_low_and_high_hints_then_correct_guess(self, _mock_randint):
+        inputs = iter(["10", "50", "25"])
+        messages = []
+
+        play_game(input_fn=lambda _prompt: next(inputs), output_fn=messages.append)
+
+        self.assertIn("Too low. Try a higher number.", messages)
+        self.assertIn("Too high. Try a lower number.", messages)
+        self.assertIn("Correct! You guessed the number in 3 attempts.", messages)
+
+    @patch("game.random.randint", return_value=73)
+    def test_quit_reveals_target(self, _mock_randint):
+        messages = []
+
+        play_game(input_fn=lambda _prompt: "q", output_fn=messages.append)
+
+        self.assertIn("Game ended. The number was 73.", messages)
 
 
 if __name__ == "__main__":
