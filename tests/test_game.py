@@ -40,7 +40,7 @@ class GameFlowTests(unittest.TestCase):
         play_game(input_fn=lambda _prompt: next(inputs), output_fn=messages.append)
 
         self.assertTrue(any("whole number" in message for message in messages))
-        self.assertIn("Correct! You guessed the number in 1 attempts.", messages)
+        self.assertIn("Correct! You guessed the number in 1 attempt.", messages)
 
     @patch("game.random.randint", return_value=25)
     def test_low_and_high_hints_then_correct_guess(self, _mock_randint):
@@ -52,6 +52,16 @@ class GameFlowTests(unittest.TestCase):
         self.assertIn("Too low. Try a higher number.", messages)
         self.assertIn("Too high. Try a lower number.", messages)
         self.assertIn("Correct! You guessed the number in 3 attempts.", messages)
+
+
+    @patch("game.random.randint", return_value=73)
+    def test_plural_attempt_summary(self, _mock_randint):
+        inputs = iter(["10", "73"])
+        messages = []
+
+        play_game(input_fn=lambda _prompt: next(inputs), output_fn=messages.append)
+
+        self.assertIn("Correct! You guessed the number in 2 attempts.", messages)
 
     @patch("game.random.randint", return_value=73)
     def test_quit_reveals_target(self, _mock_randint):
