@@ -1,3 +1,5 @@
+[![Python unit tests](https://github.com/AnnepuKartheek/Mini-Python-Project/actions/workflows/python-tests.yml/badge.svg)](https://github.com/AnnepuKartheek/Mini-Python-Project/actions/workflows/python-tests.yml)
+
 # Number Guessing Game | Python
 
 A small command-line project demonstrating core Python programming, input validation and automated testing through an interactive guessing game.
