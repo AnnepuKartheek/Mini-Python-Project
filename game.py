@@ -47,7 +47,8 @@ def play_game(input_fn=input, output_fn=print) -> None:
         attempts += 1
         result = classify_guess(guess, target)
         if result == "correct":
-            output_fn(f"Correct! You guessed the number in {attempts} attempts.")
+            unit = "attempt" if attempts == 1 else "attempts"
+            output_fn(f"Correct! You guessed the number in {attempts} {unit}.")
             return
         if result == "low":
             output_fn("Too low. Try a higher number.")
